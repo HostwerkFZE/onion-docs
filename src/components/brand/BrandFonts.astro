@@ -1,0 +1,25 @@
+---
+// Brand guidelines → Typography (Figma 1168:200, 1168:204): each family, what
+// it is for, a line set in it, and its licence.
+const OFL = 'https://openfontlicense.org/open-font-license-official-text/';
+const fonts = [
+	{ name: 'Martian Mono', use: 'Display and code', kind: 'mono' },
+	{ name: 'Montserrat', use: 'Interface and body text', kind: 'sans' },
+];
+---
+
+<div class="brand-fonts not-content">
+	{
+		fonts.map((f) => (
+			<div class="brand-font">
+				<p class="brand-font-name">
+					{f.name} · {f.use}
+				</p>
+				<p class:list={['brand-font-sample', `is-${f.kind}`]}>Chaos has a pattern</p>
+				<a href={OFL} target="_blank" rel="noopener">
+					SIL Open Font License 1.1
+				</a>
+			</div>
+		))
+	}
+</div>

@@ -555,3 +555,200 @@ button.sl-menu-button:has(~ :popover-open) {
 	border-color: var(--border-brand);
 	box-shadow: none;
 }
+
+/* ── Resources → Brand guidelines (Figma 1168:93) ───────────────────── */
+
+/* The page's own rhythm, as drawn: the title, 8, its line; then sections 28
+   apart, each a rule, 16, the heading (heading/1), 6, its line (body/lg), 16,
+   the content. */
+main:has(.brand-lead) .content-panel:has(#_top) {
+	padding-bottom: 0;
+}
+main:has(.brand-lead) .content-panel:has(.brand-lead) {
+	padding-top: 8px;
+}
+.sl-markdown-content:has(.brand-lead) .sl-heading-wrapper.level-h2 {
+	margin-top: 28px;
+	padding-top: 16px;
+	line-height: 36px;
+}
+.sl-markdown-content:has(.brand-lead) h2 {
+	font: var(--font-heading-1);
+	letter-spacing: var(--tracking-heading-1);
+}
+.sl-markdown-content:has(.brand-lead) .sl-heading-wrapper.level-h2 + p {
+	margin-top: 6px;
+}
+.sl-markdown-content:has(.brand-lead) > p {
+	font: var(--font-body-lg);
+	letter-spacing: var(--tracking-body-lg);
+}
+.sl-markdown-content .brand-lead {
+	margin: 0;
+	color: var(--fg-tertiary);
+}
+.sl-markdown-content :is(.brand-logos, .brand-colors, .brand-fonts) {
+	margin-top: 16px;
+}
+
+/* Logo: two columns 16 apart; a caption, 10, the preview, 10, the button. */
+.brand-logos {
+	display: flex;
+	gap: 16px;
+}
+.brand-logo {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	min-width: 0;
+	margin: 0;
+}
+.brand-logo figcaption {
+	color: var(--fg-primary);
+	font: var(--font-label-lg);
+	letter-spacing: var(--tracking-label-lg);
+}
+.brand-logo-preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	padding: 16px 20px;
+	border-radius: 8px;
+}
+.brand-logo-preview.is-dark {
+	background: var(--bg-page);
+	border: 1px solid var(--border-default);
+}
+.brand-logo-preview.is-light {
+	background: var(--fg-primary);
+	padding: 17px 21px; /* no rule around it: the same box as the dark one */
+}
+.brand-logo-preview img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+/* button-tertiary with ic_download after the label. */
+.brand-download {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 10px;
+	border-radius: 7px;
+	background: var(--bg-surface-3);
+	color: var(--fg-secondary);
+	font: var(--font-label-lg);
+	letter-spacing: var(--tracking-label-lg);
+	text-decoration: none;
+}
+.brand-download:hover {
+	background: var(--bg-surface-4);
+	color: var(--fg-secondary);
+}
+.brand-download:active {
+	background: var(--bg-surface-2);
+}
+.brand-download img {
+	display: block;
+}
+
+/* Core Colors: five swatches 4 apart, the value 8 under each. */
+.brand-colors {
+	display: flex;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.brand-colors li {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+}
+.brand-swatch {
+	display: flex;
+	align-items: flex-end;
+	height: 64px;
+	padding: 12px;
+	border: 1px solid var(--border-default);
+	border-radius: 8px;
+	color: #222222; /* neutral.4 */
+	font: var(--font-label-lg);
+	letter-spacing: var(--tracking-label-lg);
+}
+.brand-swatch.is-dark {
+	color: var(--fg-primary);
+}
+.sl-markdown-content .brand-colors code {
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--fg-tertiary);
+	font: var(--font-code);
+	letter-spacing: var(--tracking-code);
+}
+
+/* Typography: a card per family, 16 apart. */
+.brand-fonts {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.brand-font {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid var(--border-default);
+	border-radius: 10px;
+	background: var(--bg-surface-1);
+}
+.brand-font p {
+	margin: 0;
+}
+.brand-font .brand-font-name {
+	color: var(--fg-tertiary);
+	font: var(--font-label-lg);
+	letter-spacing: var(--tracking-label-lg);
+}
+.brand-font .brand-font-sample {
+	color: var(--fg-primary);
+	font-weight: 600;
+	line-height: normal;
+}
+.brand-font-sample.is-mono {
+	font-family: var(--ff-mono);
+	font-size: 26px;
+}
+.brand-font-sample.is-sans {
+	font-family: var(--ff-sans);
+	font-size: 30px;
+}
+.brand-font a {
+	color: var(--accent-link);
+	font: var(--font-body-sm);
+	letter-spacing: var(--tracking-body-sm);
+	text-decoration: none;
+}
+.brand-font a:hover {
+	text-decoration: underline;
+}
+
+@media (max-width: 40rem) {
+	.brand-logos {
+		flex-direction: column;
+	}
+	.brand-colors {
+		flex-wrap: wrap;
+	}
+	.brand-colors li {
+		flex-basis: calc((100% - 8px) / 3);
+	}
+}

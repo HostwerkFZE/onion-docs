@@ -1,0 +1,24 @@
+---
+// Brand guidelines → Core Colors (Figma 1168:172): the palette's five, each a
+// swatch with its name and, under it, its value.
+const colors = [
+	{ name: 'Lavender', hex: '#DDCFFD' },
+	{ name: 'Violet', hex: '#8C6ADE' },
+	{ name: 'Sky', hex: '#CFEBFD' },
+	{ name: 'Black', hex: '#000000', dark: true },
+	{ name: 'White', hex: '#FFFFFF' },
+];
+---
+
+<ul class="brand-colors not-content">
+	{
+		colors.map((c) => (
+			<li>
+				<span class:list={['brand-swatch', { 'is-dark': c.dark }]} style={`background: ${c.hex}`}>
+					{c.name}
+				</span>
+				<code>{c.hex}</code>
+			</li>
+		))
+	}
+</ul>

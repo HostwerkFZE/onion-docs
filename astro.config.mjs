@@ -83,7 +83,7 @@ export default defineConfig({
 					},
 				},
 			},
-			// Four topics, each with its own sidebar (see route-middleware.ts);
+			// Five topics, each with its own sidebar (see route-middleware.ts);
 			// the header shows them as tabs.
 			sidebar: [
 				{
@@ -149,6 +149,10 @@ export default defineConfig({
 							attrs: { target: '_blank', rel: 'noopener' },
 						},
 					],
+				},
+				{
+					label: 'Resources',
+					items: [{ label: 'Brand guidelines', slug: 'resources/brand-guidelines' }],
 				},
 			],
 		}),
