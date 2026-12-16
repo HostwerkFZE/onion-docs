@@ -1,0 +1,29 @@
+---
+import { withBase } from '../topics';
+import icDownload from '../../assets/ic-download.svg';
+
+// Brand guidelines → Logo (Figma 1165:20290): the logo on each background it
+// is made for, and each as a file. The files are the site's own logo — white
+// letters, and the same artwork with #3A3A3A letters for light backgrounds.
+const logos = [
+	{ title: 'Logo for dark backgrounds', file: 'brand/onion-logo-on-dark.svg', tone: 'dark' },
+	{ title: 'Logo for light backgrounds', file: 'brand/onion-logo-on-light.svg', tone: 'light' },
+];
+---
+
+<div class="brand-logos not-content">
+	{
+		logos.map((l) => (
+			<figure class="brand-logo">
+				<figcaption>{l.title}</figcaption>
+				<div class:list={['brand-logo-preview', `is-${l.tone}`]}>
+					<img src={withBase(l.file)} width="246" height="56" alt="Onion" />
+				</div>
+				<a class="brand-download" href={withBase(l.file)} download>
+					Download SVG
+					<img src={icDownload.src} width="16" height="16" alt="" />
+				</a>
+			</figure>
+		))
+	}
+</div>

@@ -84,6 +84,8 @@
   --tracking-label-lg-relaxed: -0.56px;
   --font-label-sm: 600 13px/16px var(--ff-sans);
   --tracking-label-sm: -0.52px;
+  --font-body-lg: 500 15px/20px var(--ff-sans);
+  --tracking-body-lg: -0.6px;
   --font-body-md: 500 14px/20px var(--ff-sans);
   --tracking-body-md: -0.56px;
   --font-body-sm: 500 13px/16px var(--ff-sans);
@@ -104,6 +106,7 @@
 .text-label-lg { font: var(--font-label-lg); letter-spacing: var(--tracking-label-lg); }
 .text-label-lg-relaxed { font: var(--font-label-lg-relaxed); letter-spacing: var(--tracking-label-lg-relaxed); }
 .text-label-sm { font: var(--font-label-sm); letter-spacing: var(--tracking-label-sm); }
+.text-body-lg { font: var(--font-body-lg); letter-spacing: var(--tracking-body-lg); }
 .text-body-md { font: var(--font-body-md); letter-spacing: var(--tracking-body-md); }
 .text-body-sm { font: var(--font-body-sm); letter-spacing: var(--tracking-body-sm); }
 .text-body-xs { font: var(--font-body-xs); letter-spacing: var(--tracking-body-xs); }
