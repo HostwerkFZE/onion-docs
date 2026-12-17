@@ -58,7 +58,7 @@ The request's `prompt` stays your text, and the [size limit](/guides/instruction
 } } }
 ```
 
-A schema the crawler rejects (invalid, or larger than 32 KB) is not refused on submission: the request becomes `failed`.
+A schema larger than 16 KB is refused on submission (`422 validation_error`, pointer `/data/attributes/result-schema`): keep the fields and shorten the descriptions. An invalid schema is not refused on submission: the request becomes `failed`.
 
 ## Fields
 
