@@ -35,7 +35,7 @@ WebSocket handshake refusals are plain text, not this object ([Live status](/api
 | `409` | `idempotency_key_conflict` | The `Idempotency-Key` was used with a different URL or instruction. |
 | `422` | `validation_error` | Invalid request; see `detail` and `source.pointer`. |
 | `422` | `not_available` | Reserved feature: `fresh-data: true`, an array in `data`. |
-| `429` | `rate_limited` | Submission limit reached (per minute, or Free's 24 hours), or too many reads without a key from one IP address; `Retry-After` in seconds. |
+| `429` | `rate_limited` | Submission limit reached (per minute, or Free's 24 hours), too many reads without a key from one IP address, or too many refused API keys from one IP address; `Retry-After` in seconds. |
 | `500` | `internal_error` | Server error. |
 | `503` | `upstream_unavailable` | The key could not be verified at the moment. |
 | `503` | `recaptcha_unconfigured` | A submission without a key while anonymous submission is unavailable. |
