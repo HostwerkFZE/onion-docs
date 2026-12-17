@@ -1,6 +1,6 @@
 ---
 title: Connect a client
-description: Claude Code, Claude Desktop, Cursor and other MCP clients.
+description: Claude Code, Claude Desktop, Cursor, ChatGPT, Codex, Gemini CLI, Grok Build, Qwen Code and other MCP clients.
 ---
 
 | | |
@@ -51,6 +51,52 @@ Restart Claude Desktop after saving.
   }
 }
 ```
+
+## ChatGPT
+
+Custom MCP servers are available in ChatGPT Business, Enterprise and Edu workspaces, on the web: **Plugins → + → Add custom MCP server**. Name it `Onion`, set **Authentication** to **No authentication**, paste the URL above and select **Create**.
+
+ChatGPT connects with OAuth or without authentication and cannot send a key header, so Onion serves it on the [anonymous tier](/mcp/overview/#authentication).
+
+## Codex
+
+`~/.codex/config.toml` — shared by the Codex CLI, the IDE extension and the app:
+
+```toml title="config.toml"
+[mcp_servers.onion]
+url = "https://mcp.onion4.ai/mcp"
+http_headers = { "Authorization" = "Bearer <YOUR_KEY>" }
+```
+
+To keep the key out of the file, use `bearer_token_env_var = "ONION_API_KEY"` in place of `http_headers`; the variable must be set wherever Codex starts. The same entry from the command line: `codex mcp add onion --url https://mcp.onion4.ai/mcp --bearer-token-env-var ONION_API_KEY`.
+
+## Gemini CLI
+
+```sh
+gemini mcp add -s user -t http \
+  -H "Authorization: Bearer <YOUR_KEY>" \
+  onion https://mcp.onion4.ai/mcp
+```
+
+In Antigravity CLI the command is `agy mcp add --type http -H "Authorization: Bearer <YOUR_KEY>" onion https://mcp.onion4.ai/mcp`.
+
+## Grok Build
+
+```sh
+grok mcp add --transport http onion https://mcp.onion4.ai/mcp \
+  --header "Authorization: Bearer <YOUR_KEY>"
+```
+
+## Qwen Code
+
+```sh
+qwen mcp add --transport http onion https://mcp.onion4.ai/mcp \
+  -H "Authorization: Bearer <YOUR_KEY>"
+```
+
+## DeepSeek
+
+The DeepSeek chat has no MCP support. DeepSeek models connect to Onion through an agent that has it — Codex, Claude Code, Qwen Code or another client on this page.
 
 ## Other clients
 
