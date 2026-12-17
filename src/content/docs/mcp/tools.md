@@ -17,9 +17,9 @@ description: Parameters and outputs of the Onion MCP tools.
 
 | Parameter | Type | |
 |---|---|---|
-| `prompt` | string | The instruction. May contain the URL. Limited by the plan's prompt size (anonymous: 8,192 characters). |
+| `prompt` | string | The instruction. May contain the URL. Limited by the plan's prompt size (anonymous: 256 characters). |
 | `url` | string | The page. Optional if `prompt` contains exactly one http(s) URL. Without `prompt`, the raw HTML of the page is returned. |
-| `mode` | `fast` \| `full` | Default `fast`. [Crawl options](/guides/crawl-options/#mode) |
+| `mode` | `fast` \| `full` | Default `fast`. `full` requires a key. [Crawl options](/guides/crawl-options/#mode) |
 | `result_schema` | object | JSON Schema for the result. Requires a key. |
 | `output_format` | `markdown` \| `text` \| `json` \| `table` \| `csv` \| `schema` | Requires a key. Adds a format sentence to the instruction. [Results](/guides/results/#data) |
 | `idempotency_key` | string, 8–128 | Resubmitting with the same key returns the original job. |

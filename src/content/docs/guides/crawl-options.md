@@ -5,7 +5,7 @@ description: mode, device and os, location.
 
 | Attribute | Values | Plan |
 |---|---|---|
-| `mode` | `fast` (default), `full` | every plan |
+| `mode` | `fast` (default), `full` | every plan; `full` not without a key |
 | `device` + `os` | `desktop` with `win`, `linux`, `macos`; `mobile` with `android`, `ios` | Basic and up |
 | `location` | two-letter country code | Ultimate; chosen for you on Pro and up |
 

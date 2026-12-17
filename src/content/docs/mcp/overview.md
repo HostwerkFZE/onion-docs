@@ -15,9 +15,10 @@ The key is optional.
 
 | | Without a key | With a key |
 |---|---|---|
-| Limits | anonymous, per IP address | the account's [plan](/getting-started/plans/) |
+| Limits | per IP address: one job at a time and an hourly limit; a shared hourly limit for all anonymous use | the account's [plan](/getting-started/plans/) |
+| Prompt size | 256 characters | the plan's |
 | History | not stored in an account | account history, source `mcp` |
-| `result_schema`, `output_format` | refused | accepted |
+| `mode: full`, `result_schema`, `output_format` | refused | accepted |
 
 Headers: `Authorization: Bearer onion_sk_…` or `X-API-Key: onion_sk_…`. No header, or an empty `Bearer`, means anonymous. An unknown, revoked or expired key is refused.
 
