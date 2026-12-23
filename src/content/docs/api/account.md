@@ -15,17 +15,17 @@ The account, its plan and current limits. Not counted against the rate limit.
   "relationships": { "settings": { … }, "subscription": { … }, "api-key": { … } },
   "meta": {
     "plan": "pro",
-    "entitlements": { "rate-per-minute": 60, "concurrent-requests": 60, "prompt-budget": 4096,
+    "entitlements": { "rate-per-minute": 120, "concurrent-requests": 15, "prompt-budget": 4096,
                       "history-retention": 0, "platform-selection": true, "geo-routing": "auto", … },
-    "rate-limit":  { "metered": true, "limit-minute": 60, "remaining-minute": 41, "reset-minute-sec": 0 },
-    "concurrency": { "metered": true, "limit": 60, "in-flight": 4, "waiting": 12, "available": 56 },
+    "rate-limit":  { "metered": true, "limit-minute": 120, "remaining-minute": 101, "reset-minute-sec": 0 },
+    "concurrency": { "metered": true, "limit": 15, "in-flight": 4, "waiting": 12, "available": 11 },
     "offer": { … }, "settings": { … }
   } } }
 ```
 
 - `plan` — the plan slug; empty without a subscription.
 - `entitlements` — the plan's services: quotas as numbers, flags as booleans, levels as strings; services not in the plan are `false`.
-- `rate-limit` — the [submission bucket](/guides/rate-limits/). Hour and day windows (`limit-hour`, `limit-day`, …) appear only if the deployment meters them. `metered: false` — nothing is counted.
+- `rate-limit` — the [submission bucket](/guides/rate-limits/). The day window (`limit-day`, `remaining-day`, …) appears on a plan that sells one — Free, 500 in 24 hours; an hour window only if the deployment meters it. `metered: false` — nothing is counted.
 - `concurrency` — `in-flight` running, `waiting` queued, `available` free slots. Without a cap: `metered: false` and no `limit`/`available`.
 
 ## Activity
