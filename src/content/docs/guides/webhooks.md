@@ -3,7 +3,7 @@ title: Webhooks
 description: One signed call to your endpoint when a request finishes.
 ---
 
-Basic and up. When a request of your account becomes `ready` or `failed`, Onion sends one `POST` to your endpoint. The endpoint is set in the dashboard on the **API keys** page, under **Webhook**; one per account.
+Basic and up. When a request of your account becomes `ready` or `failed`, Onion sends one `POST` to your endpoint. You set the endpoint with your API key; one per account.
 
 ## The call
 
@@ -34,7 +34,24 @@ The result itself is not in the call.
 
 ## Endpoint
 
-`https://` only, a public host name or address, no credentials in the URL. The signing secret (`whsec_…`) is shown once, right after the endpoint is saved — copy it then. To change the URL or the secret, delete the endpoint and save a new one.
+`https://` only, a public host name or address, no credentials in the URL.
+
+```sh
+curl -X POST https://user.onion4.ai/api/v1/webhooks \
+  -H "Authorization: Bearer $ONION_API_KEY" \
+  -H "Content-Type: application/vnd.api+json" \
+  -d '{"data":{"type":"webhooks","attributes":{"url":"https://example.com/onion"}}}'
+```
+
+The answer is `201` with the endpoint's `id` and the signing secret in `data.attributes.secret` (`whsec_…`). The secret is shown once — copy it then.
+
+| | |
+|---|---|
+| `GET /api/v1/webhooks` | The endpoint, without the secret; `data: null` when there is none. |
+| `POST /api/v1/webhooks?replace=true` | Replace the endpoint, with a new secret. Without `replace=true` a second endpoint is `409`. |
+| `DELETE /api/v1/webhooks/{id}` | Stop the calls. `204`. |
+
+Below Basic the `POST` is `403 forbidden_entitlement`.
 
 ## Verify the signature
 

@@ -22,7 +22,7 @@ description: Submit, list, and read status, result, events and artifacts.
 | `device`, `os` | string | Both or neither. Basic and up. [Crawl options](/guides/crawl-options/#device-and-os) |
 | `location` | string | Two-letter country code. Ultimate; on Pro and up chosen from the site's domain when omitted. [Crawl options](/guides/crawl-options/#location) |
 | `output-format` | `markdown` \| `text` \| `json` \| `table` \| `csv` \| `schema` | Adds a format sentence to the instruction the crawler receives. [Results](/guides/results/#data) |
-| `fresh-data` | boolean | Reserved. `true`: `403` below Ultimate, `422 not_available` on Ultimate. |
+| `fresh-data` | boolean | Reserved, not available yet: `true` is refused. |
 | `idempotency-key` | string | Same as the `Idempotency-Key` header. |
 
 | Header | |
