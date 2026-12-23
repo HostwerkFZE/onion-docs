@@ -35,7 +35,7 @@ jobs:
         run: npm run build
         env:
           # Empty unless the repository sets them; astro.config.mjs then
-          # builds for https://onion4.ai/docs/, where the landing serves it.
+          # builds for https://docs.onion4.ai/, where the landing serves it.
           DOCS_SITE: ${{ vars.DOCS_SITE }}
           DOCS_BASE: ${{ vars.DOCS_BASE }}
       - uses: actions/upload-pages-artifact@v3

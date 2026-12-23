@@ -3,14 +3,15 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import rehypeBaseLinks from './src/plugins/rehype-base-links.mjs';
 
-// Where the site is read. For now that is onion4.ai/docs/: the landing's nginx
-// fetches the pages from GitHub Pages (hostwerkfze.github.io/onion-docs/) and
-// serves them under /docs/, so the site is built for that address — its links,
-// canonical URLs and sitemap all say onion4.ai/docs. When the docs get a host of
-// their own, set the repository variables DOCS_SITE and DOCS_BASE (or change
-// these defaults); the workflow passes them through.
-const site = process.env.DOCS_SITE || 'https://onion4.ai';
-const base = process.env.DOCS_BASE || '/docs';
+// Where the site is read: docs.onion4.ai, its own host since 2026-12-23 (the
+// owner). The landing's nginx answers for that host, fetches the pages from
+// GitHub Pages (hostwerkfze.github.io/onion-docs/) and serves them at the root,
+// so the site is built for that address — its links, canonical URLs and
+// sitemap all say docs.onion4.ai. The repository variables DOCS_SITE and
+// DOCS_BASE, when set, override these defaults; the workflow passes them
+// through.
+const site = process.env.DOCS_SITE || 'https://docs.onion4.ai';
+const base = process.env.DOCS_BASE || '/';
 // The base without its trailing slash, to put in front of "/file": "/docs" or
 // "" when the site sits at the root ("//file" would name a host).
 const prefix = base.replace(/\/$/, '');

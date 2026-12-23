@@ -1,6 +1,6 @@
 ---
 title: Connect a client
-description: Claude Code, Claude Desktop, Cursor, ChatGPT, Codex, Gemini CLI, Grok Build, Qwen Code and other MCP clients.
+description: Claude Code, Claude Desktop, Cursor, ChatGPT, Codex, Gemini CLI, Grok Build, Qwen Code, DeepSeek Harness and other MCP clients.
 ---
 
 | | |
@@ -94,9 +94,17 @@ qwen mcp add --transport http onion https://mcp.onion4.ai/mcp \
   -H "Authorization: Bearer <YOUR_KEY>"
 ```
 
-## DeepSeek
+## DeepSeek Harness
 
-The DeepSeek chat has no MCP support. DeepSeek models connect to Onion through an agent that has it — Codex, Claude Code, Qwen Code or another client on this page.
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`), DeepSeek's agent, adds remote MCP servers in its **Connectors** section:
+
+1. Open **Plugins** and switch on **Connectors** under **Experimental plugins**.
+2. In **Connectors** select **+ → Add MCP server**. Name it `onion`, paste the URL above, set **Authentication** to **Bearer token** and paste your key as the **Token** (or choose **None** to work anonymously).
+3. Select **Save**; **Test connection** on the server's page shows the number of tools.
+
+The tools appear to the model as `mcp__onion__<tool>`. **Import MCP servers** in the same menu copies a server already added to Claude Code, Codex or Antigravity, without its key: set the token on the server's page afterwards.
+
+The DeepSeek chat app has no MCP support; DeepSeek models also reach Onion through any other client on this page.
 
 ## Other clients
 
