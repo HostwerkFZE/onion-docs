@@ -56,11 +56,12 @@ The account's requests from every source (`api`, `mcp`, `web`), newest first.
 | `page[size]` | 1–100, default 20. |
 | `page[after]` | The id the previous page ended on (or follow `links.next`). |
 | `filter[status]` | `queued`, `processing`, `ready`, `failed`. |
-| `filter[q]` | Substring of the URL or the instruction. |
+| `filter[q]` | Substring of the URL or the instruction, case-insensitive; `%` and `_` match themselves. |
+| `filter[source]` | `api`, `mcp` or `web`. |
 | `filter[since]` | Inclusive lower bound on `created-at`: RFC 3339 (encode `+` as `%2B`) or `YYYY-MM-DD` (start of that UTC day). |
 | `filter[until]` | Exclusive upper bound; `YYYY-MM-DD` means the end of that UTC day. |
 
-`meta`: `has-more`; `retention-days` (`0` — unlimited); `hidden-by-plan` — rows outside the plan's history retention (counted up to 10,000, `hidden-by-plan-capped: true` beyond). An invalid filter or cursor: `422` with `source.pointer` `/filter[since]`, `/filter[until]` or `/page[after]`.
+`meta`: `has-more`; `retention-days` (`0` — unlimited); `hidden-by-plan` — rows outside the plan's history retention (counted up to 10,000, `hidden-by-plan-capped: true` beyond). An invalid filter or cursor: `422` with `source.pointer` `/filter[source]`, `/filter[since]`, `/filter[until]` or `/page[after]`.
 
 ## Status
 
